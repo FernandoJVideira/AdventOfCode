@@ -1,0 +1,11 @@
+default: all
+
+all:
+    @for day in $(seq 1 12); do \
+        if [ -f "day$day/main.go" ]; then \
+            just day $day; \
+        fi; \
+    done
+
+day DAY INPUT="input.txt":
+    go run ./day{{DAY}}/main.go ./day{{DAY}}/inputs/{{INPUT}}
