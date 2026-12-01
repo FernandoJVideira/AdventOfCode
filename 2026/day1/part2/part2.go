@@ -25,8 +25,8 @@ func Solve(filename string) {
 		return count[keys[i]] > count[keys[j]]
 	})
 
-	leastCommonIds := keys[len(keys)-3:]
-	result := leastCommonIds[0] * leastCommonIds[1] * leastCommonIds[2]
+	ids := keys[len(keys)-3:]
+	result := ids[0] * ids[1] * ids[2]
 
 	fmt.Printf("Part 2: %d\n", result)
 }
