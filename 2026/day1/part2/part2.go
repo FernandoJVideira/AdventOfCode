@@ -2,7 +2,8 @@ package part2
 
 import (
 	"fmt"
-	"sort"
+	"maps"
+	"slices"
 
 	"github.com/FernandoVideira/AdventOfCode/2026/day1/input"
 )
@@ -15,14 +16,10 @@ func Solve(filename string) {
 		count[v]++
 	}
 
-	keys := make([]int, 0, len(count))
+	keys := slices.Collect(maps.Keys(count))
 
-	for key := range count {
-		keys = append(keys, key)
-	}
-
-	sort.Slice(keys, func(i, j int) bool {
-		return count[keys[i]] > count[keys[j]]
+	slices.SortFunc(keys, func(a, b int) int {
+		return count[b] - count[a]
 	})
 
 	ids := keys[len(keys)-3:]
