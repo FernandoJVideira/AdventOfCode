@@ -1,5 +1,7 @@
+# Running `just` with no arguments runs every day.
 default: all
 
+# Run every day that has a main.go (days 1 to 12), each on its real input.
 all:
     @for day in $(seq 1 12); do \
         if [ -f "day$day/main.go" ]; then \
@@ -7,5 +9,7 @@ all:
         fi; \
     done
 
+# Run one day. INPUT is a file inside that day's inputs/ folder.
+# Examples: `just day 2` or `just day 2 test.txt`
 day DAY INPUT="input.txt":
     go run ./day{{DAY}}/main.go ./day{{DAY}}/inputs/{{INPUT}}
