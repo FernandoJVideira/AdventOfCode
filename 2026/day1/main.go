@@ -1,5 +1,9 @@
-// Entry point for day1: runs both parts on the input file given as the first argument.
+// Entry point for day 1: runs both parts on the input file given as the first argument.
 // Usage: go run main.go <input-file>
+//
+// The input is one integer per line. Part 1 multiplies the 3 most frequent
+// values; part 2 multiplies the 3 least frequent. Each part parses the file
+// with input.Parse and prints its own answer.
 package main
 
 import (

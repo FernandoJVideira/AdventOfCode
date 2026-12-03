@@ -1,4 +1,11 @@
-// Package part1 solves day 1, part 1.
+// Package part1 solves day 1, part 1: multiply the 3 values that appear most
+// often in the input.
+//
+// How it works:
+//  1. Count how many times each value appears, in a map value -> count.
+//  2. Take the distinct values (the map keys) and sort them from most to
+//     least frequent.
+//  3. The first 3 in that order are the most frequent; multiply them.
 package part1
 
 import (

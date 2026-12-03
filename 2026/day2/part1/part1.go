@@ -1,5 +1,14 @@
 // Package part1 solves day 2, part 1: follow the robot's program in order
 // and add up how far it travels.
+//
+// How it works:
+//  1. The six colors r,o,y,g,b,v sit in a loop, like a clock, numbered 0-5.
+//     The robot starts on red (0) and only moves forward.
+//  2. For each instruction, the distance to the target color is
+//     (target - current + 6) % 6, which wraps past v back to r.
+//  3. A distance of 0 means the same color again, so the robot goes a full
+//     lap: 6 steps.
+//  4. Add up every move.
 package part1
 
 import (

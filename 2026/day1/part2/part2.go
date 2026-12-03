@@ -1,4 +1,9 @@
-// Package part2 solves day 1, part 2.
+// Package part2 solves day 1, part 2: multiply the 3 values that appear least
+// often in the input.
+//
+// How it works: the same steps as part 1 (count each value in a map, sort the
+// distinct values from most to least frequent), but it takes the last 3 of the
+// sorted list instead of the first 3.
 package part2
 
 import (
